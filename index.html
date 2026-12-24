@@ -1,0 +1,957 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="google-site-verification" content="VGeBuQwmV5Py99fvJqV9A6zf35yFZll1HeZOlwqa7p0" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sheetz Menu With Prices, Pictures &amp; Calories</title>
+<meta name="description" content="Explore the Sheetz menu with prices, pictures, calories, breakfast, burgers, sandwiches, drinks and more.">
+<link rel="canonical" href="https://sheetzzmenu.com/">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;color:#292929;line-height:1.65;background:#fff}
+a{text-decoration:none;color:#df102e}
+img{max-width:100%;display:block}
+
+/* HEADER */
+.header{
+ background:#e31837;
+ width:100%;
+ min-height:92px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:12px 2.2%;
+ gap:20px;
+}
+.logo{
+ color:#fff;
+ font-size:29px;
+ font-weight:900;
+ font-style:italic;
+ letter-spacing:-2px;
+ text-shadow:1px 1px 2px #777;
+ border:3px solid #fff;
+ border-radius:50%;
+ padding:0px 15px;
+ white-space:nowrap;
+}
+.nav{
+ display:flex;
+ align-items:center;
+ gap:24px;
+ list-style:none;
+}
+.nav a{
+ color:white;
+ font-weight:800;
+ font-size:19px;
+ font-style:italic;
+ white-space:nowrap;
+}
+.nav a:hover{opacity:.8}
+.nav li:first-child a{
+ border-bottom:2px solid white;
+ padding-bottom:12px;
+}
+.nav .drop:after{
+ content:"⌄";
+ margin-left:7px;
+ font-size:18px;
+}
+.menu-btn{
+ display:none;
+ background:none;
+ border:0;
+ color:#fff;
+ font-size:30px;
+ cursor:pointer;
+}
+
+/* HERO */
+.hero{
+ position:relative;
+ min-height:510px;
+ background:
+ linear-gradient(rgba(0,0,0,.30),rgba(0,0,0,.40)),
+ url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2000&q=90")
+ center center/cover no-repeat;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ color:#fff;
+ overflow:hidden;
+ padding:65px 20px 35px;
+}
+.hero:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:rgba(0,0,0,.24);
+}
+.hero-content{
+ position:relative;
+ z-index:2;
+ max-width:1250px;
+ width:100%;
+}
+.hero h1{
+ font-size:clamp(35px,5vw,65px);
+ font-weight:900;
+ line-height:1.45;
+ margin:0 auto 35px;
+ color:#fff;
+}
+.hero p{
+ max-width:800px;
+ margin:0 auto 17px;
+ font-size:19px;
+ line-height:1.55;
+ color:#fff;
+}
+.hero-button{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:14px;
+ background:#e31837;
+ color:#fff;
+ padding:11px 38px;
+ border-radius:40px;
+ font-size:19px;
+ font-weight:800;
+ margin:23px 0 50px;
+}
+.hero-button:hover{background:#bd102b;color:white}
+.hero-features{
+ display:flex;
+ justify-content:center;
+ gap:35px;
+ flex-wrap:wrap;
+}
+.feature{
+ min-width:195px;
+ background:#050505;
+ border:1px solid #fff;
+ border-radius:14px;
+ padding:8px 16px;
+ display:flex;
+ align-items:center;
+ gap:12px;
+ color:#fff;
+ text-align:left;
+ font-size:17px;
+ line-height:1.4;
+}
+.feature-icon{
+ font-size:27px;
+ color:white;
+}
+.feature strong{display:block;color:white}
+
+/* FOOD DECORATIONS */
+.hero-food{
+ position:absolute;
+ z-index:1;
+ width:280px;
+ height:270px;
+ object-fit:cover;
+ border-radius:12px;
+ bottom:-65px;
+ opacity:.98;
+}
+.hero-food.left{left:-65px}
+.hero-food.right{right:-65px}
+.hero-food.left{transform:rotate(-5deg)}
+.hero-food.right{transform:rotate(5deg)}
+
+/* CONTENT */
+.container{
+ width:94%;
+ max-width:1250px;
+ margin:auto;
+}
+.intro{padding:35px 0 20px}
+.intro p{margin-bottom:15px;font-size:16px}
+.section-title{
+ text-align:center;
+ background:#e31837;
+ color:#fff;
+ max-width:570px;
+ margin:35px auto 23px;
+ padding:10px 15px;
+ font-size:25px;
+ line-height:1.4;
+}
+.section-desc{
+ text-align:center;
+ max-width:900px;
+ margin:0 auto 25px;
+ font-size:16px;
+}
+.category-links{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:11px;
+ margin:25px 0;
+}
+.category-links a{
+ border:1px solid #e31837;
+ color:#e31837;
+ border-radius:25px;
+ padding:8px 17px;
+ font-size:14px;
+ font-weight:bold;
+}
+.category-links a:hover{background:#e31837;color:#fff}
+
+/* PRODUCT GRID */
+.product-grid{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:19px;
+ margin:25px 0 40px;
+}
+.product-card{
+ border:1px solid #e7c3c8;
+ border-radius:9px;
+ overflow:hidden;
+ background:#fff;
+ text-align:center;
+ transition:.2s;
+ min-width:0;
+}
+.product-card:hover{
+ transform:translateY(-4px);
+ box-shadow:0 5px 17px rgba(0,0,0,.12);
+}
+.product-card img{
+ width:100%;
+ height:190px;
+ object-fit:cover;
+ background:#f5f5f5;
+}
+.product-info{padding:13px 8px 16px}
+.price{
+ background:#e31837;
+ color:white;
+ border-radius:25px;
+ padding:4px 15px;
+ display:inline-block;
+ font-weight:bold;
+ font-size:13px;
+}
+.product-card h3{
+ font-size:15px;
+ margin:8px 0;
+ color:#222;
+ min-height:42px;
+ line-height:1.4;
+}
+.calories{
+ background:#fcebed;
+ color:#d71936;
+ padding:3px 9px;
+ font-size:12px;
+ font-weight:bold;
+}
+
+/* CONTENT SECTIONS */
+.content-section{padding:10px 0 20px}
+.content-section p{font-size:16px;margin:13px 0}
+.subheading{
+ text-align:center;
+ font-size:20px;
+ background:#e31837;
+ color:white;
+ max-width:380px;
+ padding:8px 12px;
+ margin:25px auto 20px;
+}
+.two-column{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:30px;
+ align-items:center;
+ margin:25px 0;
+}
+.two-column img{
+ width:100%;
+ height:290px;
+ object-fit:cover;
+ border-radius:8px;
+}
+
+/* FAQ */
+.faq-list{max-width:950px;margin:25px auto 40px}
+.faq-list details{
+ border:1px solid #e8bfc6;
+ border-radius:7px;
+ margin-bottom:12px;
+ padding:15px 18px;
+}
+.faq-list summary{
+ font-weight:bold;
+ cursor:pointer;
+ color:#222;
+}
+.faq-list details p{margin-top:12px;font-size:15px}
+
+/* MAP */
+.map-section{
+ width:100%;
+ margin:30px 0 0;
+}
+.map-section iframe{
+ width:100%;
+ height:500px;
+ display:block;
+ border:0;
+}
+
+/* CONCLUSION */
+.conclusion{padding:25px 0 45px}
+.conclusion p{font-size:16px;margin:12px 0}
+
+/* FOOTER */
+.footer{
+ background:#101010;
+ color:#fff;
+ padding:45px 20px 0;
+}
+.footer-inner{
+ max-width:1250px;
+ margin:auto;
+ display:grid;
+ grid-template-columns:1.4fr 1fr 1fr 1fr;
+ gap:30px;
+ padding-bottom:35px;
+}
+.footer h3{
+ display:inline-block;
+ border-bottom:2px solid #e31837;
+ padding-bottom:9px;
+ margin-bottom:17px;
+ font-size:18px;
+}
+.footer p,.footer a{
+ color:#ddd;
+ font-size:14px;
+}
+.footer ul{list-style:none}
+.footer li{margin-bottom:10px}
+.footer a:hover{color:#e31837}
+.copyright{
+ border-top:1px solid #444;
+ padding:17px;
+ text-align:center;
+ color:#ccc;
+ font-size:13px;
+}
+
+/* MOBILE */
+@media(max-width:1000px){
+ .nav{gap:13px}
+ .nav a{font-size:15px}
+ .hero-food{width:190px;height:210px}
+ .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ .header{min-height:72px;padding:12px 18px;flex-wrap:wrap}
+ .logo{font-size:24px}
+ .menu-btn{display:block}
+ .nav{
+  display:none;
+  width:100%;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:0;
+ }
+ .nav.active{display:flex}
+ .nav li{width:100%;padding:10px 0;border-top:1px solid rgba(255,255,255,.25)}
+ .nav li:first-child a{border:0;padding:0}
+ .nav a{font-size:16px}
+ .hero{min-height:550px;padding:55px 17px 30px}
+ .hero h1{font-size:36px;line-height:1.2;margin-bottom:22px}
+ .hero p{font-size:15px}
+ .hero-button{font-size:15px;padding:12px 23px;margin:20px 0 30px}
+ .hero-features{gap:10px}
+ .feature{min-width:175px;font-size:14px}
+ .hero-food{width:130px;height:135px;bottom:-25px;opacity:.75}
+ .hero-food.left{left:-55px}
+ .hero-food.right{right:-55px}
+ .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .product-card img{height:145px}
+ .product-card h3{font-size:13px}
+ .section-title{font-size:21px}
+ .two-column{grid-template-columns:1fr}
+ .footer-inner{grid-template-columns:repeat(2,1fr);gap:22px}
+ .map-section iframe{height:420px}
+}
+@media(max-width:400px){
+ .footer-inner{grid-template-columns:1fr}
+ .hero h1{font-size:30px}
+ .feature{min-width:155px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+ <a href="https://sheetzzmenu.com/" class="logo">SHEETZ</a>
+
+ <button class="menu-btn" aria-label="Toggle navigation"
+ onclick="document.querySelector('.nav').classList.toggle('active')">☰</button>
+
+ <ul class="nav">
+  <li><a href="#home">Home</a></li>
+  <li><a class="drop" href="#food-menu">Food Menu</a></li>
+  <li><a class="drop" href="#drinks">Drinks Menu</a></li>
+  <li><a class="drop" href="#nutrition">Nutrition</a></li>
+  <li><a href="#hours">Sheetz Hours</a></li>
+  <li><a class="drop" href="#guides">Guides</a></li>
+ </ul>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+
+ <img class="hero-food left"
+ src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=85"
+ alt="Fresh burger"
+ loading="eager"
+ onerror="this.style.display='none'">
+
+ <img class="hero-food right"
+ src="https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=500&q=85"
+ alt="Crispy chicken"
+ loading="eager"
+ onerror="this.style.display='none'">
+
+ <div class="hero-content">
+  <h1>Sheetz Menu With Prices, Pictures &amp; Calories (December 2026)</h1>
+
+  <p>
+   Looking for the latest Sheetz menu with prices? Explore popular Sheetz food and
+   drinks, including MTO meals, breakfast, burgers, sandwiches, sides, salads,
+   coffee, frozen drinks, smoothies, milkshakes, desserts, deals, and seasonal items.
+  </p>
+
+  <p>
+   Sheetz is known for its Made-To-Order (MTO) food, helping you customize meals
+   with breads, meats, toppings, sauces, and other ingredients. Browse the menu by
+   category to check prices, calories, nutrition, allergens, ordering options,
+   rewards, and store hours.
+  </p>
+
+  <a href="#food-menu" class="hero-button">
+   View Full Menu with Prices <span>➜</span>
+  </a>
+
+  <div class="hero-features">
+   <div class="feature">
+    <span class="feature-icon">♨</span>
+    <div><strong>Fresh &amp; tasty</strong>Make to Order</div>
+   </div>
+
+   <div class="feature">
+    <span class="feature-icon">▤</span>
+    <div><strong>Latest Prices</strong>Update 2026</div>
+   </div>
+
+   <div class="feature">
+    <span class="feature-icon">🥤</span>
+    <div><strong>Drinks &amp; Snacks</strong>All Favorites</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<main class="container">
+
+<!-- INTRO -->
+<section class="intro">
+ <p>
+  Explore the complete Sheetz menu with prices, pictures and calories at
+  <a href="https://sheetzzmenu.com/">https://sheetzzmenu.com/</a>.
+  Find popular meals, snacks, drinks and breakfast choices in one place.
+ </p>
+
+ <p>
+  Explore our <a href="https://sheetzzmenu.com/">Sheetz food menu and popular meal choices</a>
+  to compare different options, prices and calorie information before choosing your meal.
+ </p>
+
+ <p>
+  Sheetz is known for its Made-To-Order meals. Customers can choose available
+  ingredients, toppings, sauces and other options to customize their food.
+  Prices and availability may vary by store.
+ </p>
+</section>
+
+<!-- MENU LINKS -->
+<section id="food-menu">
+ <h2 class="section-title">Sheetz Menu With Prices</h2>
+ <div class="category-links">
+  <a href="#mto">MTO Menu</a>
+  <a href="#breakfast">Breakfast</a>
+  <a href="#burgers">Burgers</a>
+  <a href="#sandwiches">Sandwiches</a>
+  <a href="#sides">Sides</a>
+  <a href="#salads">Salads</a>
+  <a href="#coffee">Coffee</a>
+  <a href="#drinks">Drinks</a>
+  <a href="#desserts">Desserts</a>
+  <a href="#deals">Deals</a>
+ </div>
+</section>
+
+<!-- MAIN MENU -->
+<section class="content-section" id="mto">
+ <h2 class="section-title">Popular Sheetz Menu Items</h2>
+ <p class="section-desc">
+  Explore popular Made-To-Order meals, burgers, snacks and drinks.
+  Prices and calories are listed as menu references and may change by location.
+ </p>
+
+ <div class="product-grid">
+
+  <article class="product-card">
+   <img src="https://sheetzzmenu.com/wp-content/uploads/2026/09/Untitled-design-2026-09-24T104928.818-300x300.webp"
+   alt="Made To Order Burger" loading="eager"
+   onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80'">
+   <div class="product-info"><span class="price">$4.99</span><h3>Made To Order Burger</h3><span class="calories">CAL: 221</span></div>
+  </article>
+
+  <article class="product-card">
+   <img src="https://sheetzzmenu.com/wp-content/uploads/2026/09/Untitled-design-2026-09-24T104211.637-300x300.webp"
+   alt="The Big Mozz" loading="lazy"
+   onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1553979459-d2229ba7433a?auto=format&fit=crop&w=600&q=80'">
+   <div class="product-info"><span class="price">$6.99</span><h3>The Big Mozz</h3><span class="calories">CAL: 685</span></div>
+  </article>
+
+  <article class="product-card">
+   <img src="https://sheetzzmenu.com/wp-content/uploads/2026/09/Untitled-design-2026-09-24T104351.129-1-300x300.webp"
+   alt="The Boss Bacon Burger" loading="lazy"
+   onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80'">
+   <div class="product-info"><span class="price">$5.99</span><h3>The Boss Bacon Burger</h3><span class="calories">CAL: 784</span></div>
+  </article>
+
+  <article class="product-card">
+   <img src="https://sheetzzmenu.com/wp-content/uploads/2026/10/Untitled-design-2026-10-01T104757.621.webp"
+   alt="Burger Sliderz" loading="lazy"
+   onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=600&q=80'">
+   <div class="product-info"><span class="price">$5.99</span><h3>Burger Sliderz</h3><span class="calories">CAL: 384</span></div>
+  </article>
+
+  <article class="product-card">
+   <img src="https://sheetzzmenu.com/wp-content/uploads/2026/09/Untitled-design-2026-09-24T110816.505-300x300.webp"
+   alt="Breakfast Burrito" loading="lazy"
+   onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=600&q=80'">
+   <div class="product-info"><span class="price">$5.18</span><h3>Classic Breakfast Burrito Combo</h3><span class="calories">CAL: 560</span></div>
+  </article>
+
+  <article class="product-card">
+   <img src="https://sheetzzmenu.com/wp-content/uploads/2026/09/Untitled-design-2026-09-24T113109.694-300x300.webp"
+   alt="Breakfast Tacos" loading="lazy"
+   onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80'">
+   <div class="product-info"><span class="price">$4.99</span><h3>Breakfast Tacos</h3><span class="calories">CAL: 316</span></div>
+  </article>
+
+  <article class="product-card">
+   <img src="https://sheetzzmenu.com/wp-content/uploads/2026/09/Untitled-design-2026-09-24T113125.705-300x300.webp"
+   alt="Breakfast Quesadilla" loading="lazy"
+   onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1618040996337-56904b7850b9?auto=format&fit=crop&w=600&q=80'">
+   <div class="product-info"><span class="price">$4.39</span><h3>Breakfast Quesadilla</h3><span class="calories">CAL: 1030</span></div>
+  </article>
+
+  <article class="product-card">
+   <img src="https://sheetzzmenu.com/wp-content/uploads/2026/09/Untitled-design-2026-09-24T112448.155-1-300x300.webp"
+   alt="Grande Burrito" loading="lazy"
+   onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=600&q=80'">
+   <div class="product-info"><span class="price">$6.19</span><h3>Grande Burrito</h3><span class="calories">CAL: 439</span></div>
+  </article>
+
+ </div>
+</section>
+
+<!-- BREAKFAST -->
+<section class="content-section" id="breakfast">
+ <h2 class="section-title">Sheetz Breakfast Menu</h2>
+ <p>
+  The Sheetz breakfast menu includes burritos, breakfast sandwiches,
+  tacos, quesadillas, platters and hash browns. You can also find
+  coffee, lattes, cold brew and other breakfast drinks.
+ </p>
+ <div class="two-column">
+  <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=900&q=85"
+  alt="Breakfast meal" loading="lazy"
+  onerror="this.onerror=null;this.src='https://sheetzzmenu.com/wp-content/uploads/2026/09/Untitled-design-2026-09-24T110816.505-300x300.webp'">
+  <div>
+   <h3>Breakfast Favorites</h3>
+   <p>
+    Choose from breakfast burritos, tacos, quesadillas and other
+    morning favorites. Ingredients and availability may vary by store.
+   </p>
+  </div>
+ </div>
+</section>
+
+<!-- BURGERS -->
+<section class="content-section" id="burgers">
+ <h2 class="section-title">Sheetz Burger Menu</h2>
+ <p>
+  The burger menu includes classic and specialty burgers. Customers
+  can choose available toppings, sauces, cheese and other ingredients
+  to customize their Made-To-Order burger.
+ </p>
+ <div class="product-grid">
+  <article class="product-card">
+   <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=85" alt="Classic burger" loading="lazy">
+   <div class="product-info"><span class="price">$4.99</span><h3>Made To Order Burger</h3><span class="calories">CAL: 221</span></div>
+  </article>
+  <article class="product-card">
+   <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433a?auto=format&fit=crop&w=600&q=85" alt="Big Mozz burger" loading="lazy">
+   <div class="product-info"><span class="price">$6.99</span><h3>The Big Mozz</h3><span class="calories">CAL: 685</span></div>
+  </article>
+  <article class="product-card">
+   <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=85" alt="Bacon burger" loading="lazy">
+   <div class="product-info"><span class="price">$5.99</span><h3>The Boss Bacon Burger</h3><span class="calories">CAL: 784</span></div>
+  </article>
+  <article class="product-card">
+   <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=600&q=85" alt="Burger sliders" loading="lazy">
+   <div class="product-info"><span class="price">$5.99</span><h3>Burger Sliderz</h3><span class="calories">CAL: 384</span></div>
+  </article>
+ </div>
+</section>
+
+<!-- SANDWICHES -->
+<section class="content-section" id="sandwiches">
+ <h2 class="section-title">Sheetz Sandwiches &amp; Subs</h2>
+ <p>
+  Sheetz sandwiches and subs offer different bread choices, fillings,
+  proteins, cheeses and toppings. Customers can customize their
+  sandwiches to match their preferences.
+ </p>
+ <div class="two-column">
+  <img src="https://images.unsplash.com/photo-1553909489-cd47e0ef937f?auto=format&fit=crop&w=900&q=85" alt="Sandwich and sub" loading="lazy">
+  <div>
+   <h3>Made-To-Order Sandwiches</h3>
+   <p>
+    Explore bread choices such as rolls, flatbreads and other available
+    options. Add your preferred fillings and sauces to create a meal.
+   </p>
+  </div>
+ </div>
+</section>
+
+<!-- SIDES -->
+<section class="content-section" id="sides">
+ <h2 class="section-title">Sheetz Sides &amp; Appetizers</h2>
+ <p>
+  The sides menu includes fries, curly fries, chicken bites,
+  mozzarella sticks, cheese bites, pretzels and other snacks.
+ </p>
+ <div class="product-grid">
+  <article class="product-card">
+   <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&q=85" alt="French fries" loading="lazy">
+   <div class="product-info"><span class="price">$2.99</span><h3>Fryz</h3><span class="calories">CAL: 238</span></div>
+  </article>
+  <article class="product-card">
+   <img src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=600&q=85" alt="Curly fries" loading="lazy">
+   <div class="product-info"><span class="price">$3.49</span><h3>Curly Fryz</h3><span class="calories">CAL: 306</span></div>
+  </article>
+  <article class="product-card">
+   <img src="https://images.unsplash.com/photo-1548340748-6d2b7d7da280?auto=format&fit=crop&w=600&q=85" alt="Mozzarella sticks" loading="lazy">
+   <div class="product-info"><span class="price">$4.99</span><h3>Mozzarella Sticks</h3><span class="calories">CAL: 420</span></div>
+  </article>
+  <article class="product-card">
+   <img src="https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=600&q=85" alt="Chicken bites" loading="lazy">
+   <div class="product-info"><span class="price">$5.49</span><h3>Chicken Shnuggetz</h3><span class="calories">CAL: 383</span></div>
+  </article>
+ </div>
+</section>
+
+<!-- SALADS -->
+<section class="content-section" id="salads">
+ <h2 class="section-title">Sheetz Salad Menu</h2>
+ <p>
+  The salad menu includes customizable salads with different proteins,
+  vegetables, toppings and dressings. Options may include chicken,
+  steak, Italian and chef salads.
+ </p>
+ <div class="two-column">
+  <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=85" alt="Fresh salad" loading="lazy">
+  <div>
+   <h3>Fresh Salad Choices</h3>
+   <p>
+    Explore different salad combinations and check the available
+    ingredients and nutritional information before ordering.
+   </p>
+  </div>
+ </div>
+</section>
+
+<!-- COFFEE -->
+<section class="content-section" id="coffee">
+ <h2 class="section-title">Sheetz Coffee Menu</h2>
+ <p>
+  Sheetz coffee options include fresh brewed coffee, iced coffee,
+  lattes and cold brew. Available choices and sizes vary by location.
+ </p>
+ <div class="product-grid">
+  <article class="product-card">
+   <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=85" alt="Hot coffee" loading="lazy">
+   <div class="product-info"><span class="price">Check Store</span><h3>Fresh Brewed Coffee</h3><span class="calories">Calories vary</span></div>
+  </article>
+  <article class="product-card">
+   <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=85" alt="Latte" loading="lazy">
+   <div class="product-info"><span class="price">$3.99</span><h3>Make Your Own Latte</h3><span class="calories">CAL: 74</span></div>
+  </article>
+  <article class="product-card">
+   <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=600&q=85" alt="Iced coffee" loading="lazy">
+   <div class="product-info"><span class="price">Check Store</span><h3>Iced Coffee</h3><span class="calories">Calories vary</span></div>
+  </article>
+  <article class="product-card">
+   <img src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=600&q=85" alt="Cold brew coffee" loading="lazy">
+   <div class="product-info"><span class="price">Check Store</span><h3>Cold Brew</h3><span class="calories">Calories vary</span></div>
+  </article>
+ </div>
+</section>
+
+<!-- DRINKS -->
+<section class="content-section" id="drinks">
+ <h2 class="section-title">Sheetz Drinks &amp; Smoothies</h2>
+ <p>
+  The drinks menu includes smoothies, frozen beverages, milkshakes,
+  iced drinks and other refreshing choices. Selection may differ
+  between Sheetz locations.
+ </p>
+ <div class="product-grid">
+  <article class="product-card">
+   <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=600&q=85" alt="Cold beverage" loading="lazy">
+   <div class="product-info"><span class="price">Check Store</span><h3>Frozen Drinks</h3><span class="calories">Calories vary</span></div>
+  </article>
+  <article class="product-card">
+   <img src="https://images.unsplash.com/photo-1502741338009-cac2772e18bc?auto=format&fit=crop&w=600&q=85" alt="Fruit smoothie" loading="lazy">
+   <div class="product-info"><span class="price">$4.99</span><h3>Make Your Own Smoothie</h3><span class="calories">CAL: 210</span></div>
+  </article>
+  <article class="product-card">
+   <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=600&q=85" alt="Milkshake" loading="lazy">
+   <div class="product-info"><span class="price">Check Store</span><h3>Milkshakes</h3><span class="calories">Calories vary</span></div>
+  </article>
+  <article class="product-card">
+   <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=85" alt="Iced tea" loading="lazy">
+   <div class="product-info"><span class="price">Check Store</span><h3>Iced Drinks</h3><span class="calories">Calories vary</span></div>
+  </article>
+ </div>
+</section>
+
+<!-- DESSERTS -->
+<section class="content-section" id="desserts">
+ <h2 class="section-title">Sheetz Desserts &amp; Shweetz</h2>
+ <p>
+  The Shweetz menu includes sweet snacks and desserts such as
+  cookies, Cinnapocketz, French toast sticks and other treats.
+ </p>
+ <div class="product-grid">
+  <article class="product-card">
+   <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=600&q=85" alt="Cookies" loading="lazy">
+   <div class="product-info"><span class="price">Check Store</span><h3>Cookies</h3><span class="calories">Calories vary</span></div>
+  </article>
+  <article class="product-card">
+   <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=600&q=85" alt="Sweet dessert" loading="lazy">
+   <div class="product-info"><span class="price">$4.99</span><h3>Cinnapocketz</h3><span class="calories">CAL: 408</span></div>
+  </article>
+  <article class="product-card">
+   <img src="https://images.unsplash.com/photo-1551024506-0e6c6d4a1f3b?auto=format&fit=crop&w=600&q=85" alt="Donuts" loading="lazy">
+   <div class="product-info"><span class="price">Check Store</span><h3>Sweet Treats</h3><span class="calories">Calories vary</span></div>
+  </article>
+  <article class="product-card">
+   <img src="https://images.unsplash.com/photo-1495147466023-ac5c588e2e94?auto=format&fit=crop&w=600&q=85" alt="French toast sticks" loading="lazy">
+   <div class="product-info"><span class="price">$3.99</span><h3>French Toast Sticks</h3><span class="calories">CAL: 449</span></div>
+  </article>
+ </div>
+</section>
+
+<!-- DEALS -->
+<section class="content-section" id="deals">
+ <h2 class="section-title">Sheetz Deals &amp; Special Offers</h2>
+ <div class="two-column">
+  <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=900&q=85" alt="Burger meal deal" loading="lazy">
+  <div>
+   <h3>Food Deals and Meal Choices</h3>
+   <p>
+    Sheetz may offer meal bundles, snack combinations and seasonal
+    promotions. Available offers can change over time and may differ
+    between stores.
+   </p>
+  </div>
+ </div>
+</section>
+
+<!-- NUTRITION -->
+<section class="content-section" id="nutrition">
+ <h2 class="section-title">Sheetz Nutrition &amp; Calories</h2>
+ <p>
+  Nutrition information can help you compare different menu items.
+  Calories depend on the portion, ingredients, toppings, sauces and
+  customizations. Always check the latest item-specific information.
+ </p>
+</section>
+
+<!-- HOURS -->
+<section class="content-section" id="hours">
+ <h2 class="section-title">Sheetz Store Hours</h2>
+ <p>
+  Store hours and available services can vary by location.
+  Check your nearest store for current opening hours and food availability.
+ </p>
+</section>
+
+<!-- GUIDES -->
+<section class="content-section" id="guides">
+ <h2 class="section-title">Sheetz Menu Guides</h2>
+ <div class="two-column">
+  <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=85" alt="Restaurant food selection" loading="lazy">
+  <div>
+   <h3>Explore Different Menu Options</h3>
+   <p>
+    Browse the different food categories to compare meal choices,
+    prices and nutritional information. Checking the menu before
+    visiting can help you decide what to order.
+   </p>
+  </div>
+ </div>
+</section>
+
+<!-- FAQ -->
+<section class="content-section">
+ <h2 class="section-title">Frequently Asked Questions</h2>
+ <div class="faq-list">
+
+  <details>
+   <summary>What food is available on the Sheetz menu?</summary>
+   <p>The menu includes MTO meals, burgers, breakfast, sandwiches, sides, salads, snacks and desserts.</p>
+  </details>
+
+  <details>
+   <summary>Does Sheetz have a breakfast menu?</summary>
+   <p>Yes. Breakfast choices include burritos, sandwiches, tacos, quesadillas and other breakfast items.</p>
+  </details>
+
+  <details>
+   <summary>Can I customize Sheetz MTO food?</summary>
+   <p>Yes. Made-To-Order meals allow customers to choose available ingredients, toppings, sauces and extras.</p>
+  </details>
+
+  <details>
+   <summary>Are Sheetz menu prices the same at every store?</summary>
+   <p>No. Prices and availability may vary depending on location and current offers.</p>
+  </details>
+
+  <details>
+   <summary>Does Sheetz offer coffee and milkshakes?</summary>
+   <p>Yes. Coffee, lattes, smoothies, frozen drinks and milkshakes are among the available drink choices.</p>
+  </details>
+
+  <details>
+   <summary>Where can I check Sheetz food calories?</summary>
+   <p>Check the latest nutrition information for the exact menu item and customization you plan to order.</p>
+  </details>
+
+ </div>
+</section>
+
+</main>
+
+<!-- MAP IMMEDIATELY ABOVE CONCLUSION -->
+<section class="map-section">
+ <iframe
+ src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d20785153.90260995!2d-120.7321540625!3d50.51091069376994!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x54eab584e432360b%3A0x1c3bb99243deb742!2sUnited%20States!5e0!3m2!1sen!2s!4v1798085116839!5m2!1sen!2s"
+ width="100%" height="500"
+ style="border:0;"
+ allowfullscreen=""
+ loading="lazy"
+ referrerpolicy="strict-origin-when-cross-origin">
+ </iframe>
+</section>
+
+<!-- CONCLUSION -->
+<main class="container">
+ <section class="conclusion">
+  <h2 class="section-title">Conclusion</h2>
+  <p>
+   The Sheetz menu offers a wide selection of food and drinks,
+   including Made-To-Order meals, breakfast, burgers, sandwiches,
+   salads, sides, coffee and desserts. There are different choices
+   for different tastes and meal preferences.
+  </p>
+  <p>
+   Browse the menu categories to explore food choices, compare listed
+   prices and check calorie information. Remember that menu prices
+   and availability can change depending on location.
+  </p>
+ </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+ <div class="footer-inner">
+
+  <div>
+   <h3>Sheetz Menu</h3>
+   <p>
+    Explore Sheetz food, drinks, menu prices, pictures,
+    calories and popular meal choices. Menu details may
+    change depending on location and availability.
+   </p>
+  </div>
+
+  <div>
+   <h3>Food Menus</h3>
+   <ul>
+    <li><a href="#mto">MTO Menu</a></li>
+    <li><a href="#breakfast">Breakfast Menu</a></li>
+    <li><a href="#burgers">Burger Menu</a></li>
+    <li><a href="#sandwiches">Sandwiches &amp; Subs</a></li>
+    <li><a href="#salads">Salads</a></li>
+   </ul>
+  </div>
+
+  <div>
+   <h3>Drinks &amp; More</h3>
+   <ul>
+    <li><a href="#coffee">Coffee Menu</a></li>
+    <li><a href="#drinks">Drinks Menu</a></li>
+    <li><a href="#desserts">Desserts</a></li>
+    <li><a href="#nutrition">Nutrition</a></li>
+    <li><a href="#deals">Deals</a></li>
+   </ul>
+  </div>
+
+  <div>
+   <h3>Quick Links</h3>
+   <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#food-menu">Full Menu</a></li>
+    <li><a href="#hours">Store Hours</a></li>
+    <li><a href="#guides">Guides</a></li>
+   </ul>
+  </div>
+
+ </div>
+
+ <div class="copyright">
+  © 2026 Sheetz Menu. All Rights Reserved.
+ </div>
+</footer>
+
+</body>
+</html>
